@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLANC Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: black page, white type, thin white rules. Wide-tracked caps like the logo. Sticky pill nav (Videos / Posts), one clean card per selected item. */
+:root {
+  --bg: #000000;
+  --fg: #FFFFFF;
+  --muted: #A6A6A6;
+  --line: #3A3A3A;
+  --display: "Marcellus", "Cairo", Georgia, serif;
+  --body: "Cairo", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.85;
+}
+a { color: var(--fg); }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Header */
+.top { padding: 64px 24px 40px; }
+.top-inner { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; align-items: flex-start; }
+.brand, .by { align-self: flex-end; }
+.brand img { display: block; width: min(300px, 72vw); height: auto; }
+.by { direction: ltr; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+h1 { margin: 0; font-size: clamp(28px, 6vw, 46px); line-height: 1.35; font-weight: 700; text-wrap: balance; }
+h1 .en { font-family: var(--display); font-weight: 400; letter-spacing: 0.22em; display: inline-block; direction: ltr; }
+
+/* Section switch + nav */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg); }
+.bar-inner { max-width: 880px; margin: 0 auto; padding: 14px 24px 10px; display: flex; flex-direction: column; gap: 12px; }
+.switch, .chips, .field-top { direction: ltr; }
+.switch { display: flex; gap: 10px; }
+.switch button {
+  font: inherit; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  padding: 0 20px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.switch .dl-all { font-size: 14px; display: inline-flex; align-items: center; padding: 0 20px; border: 1px solid var(--fg); border-radius: 999px; color: var(--fg); text-decoration: none; }
+.switch .dl-all:hover { background: #1a1a1a; }
+.switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.chips { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x proximity; }
+.chip {
+  flex: 0 0 auto; scroll-snap-align: start; cursor: pointer;
+  font: inherit; font-size: 14px; direction: ltr;
+  display: inline-flex; gap: 8px; align-items: center;
+  padding: 2px 16px 2px 6px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.chip .n {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--fg); font-size: 12px;
+}
+.chip:hover { background: #1a1a1a; }
+.chip[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.chip[aria-selected="true"] .n { border-color: var(--bg); }
+
+/* Main */
+main { max-width: 880px; margin: 0 auto; padding: 44px 24px 90px; }
+.card { border: 1px solid var(--fg); border-radius: 4px; background: var(--bg); overflow: hidden; }
+.card-head { padding: 30px; background: var(--fg); color: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+.tag { align-self: flex-start; direction: ltr; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--bg); padding: 0 14px; border-radius: 999px; }
+.card-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(28px, 6vw, 42px); line-height: 1.2; letter-spacing: 0.08em; direction: ltr; text-align: left; }
+.fields { display: grid; }
+.field { padding: 30px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.field:first-child { border-top: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.field h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; letter-spacing: 0.16em; text-transform: uppercase; direction: ltr; }
+.copy {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 0 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.copy:hover { background: var(--fg); color: var(--bg); }
+.text { white-space: pre-wrap; margin: 0; max-width: 68ch; }
+.reflink { word-break: break-all; direction: ltr; text-align: left; }
+.refframe { align-self: flex-end; max-width: 100%; border: 1px solid var(--fg); overflow: hidden; line-height: 0; }
+.refimg { display: block; width: auto; height: auto; max-width: 100%; max-height: 680px; }
+@media (max-width: 480px) { .refimg { max-height: 520px; } }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.pager button {
+  font: inherit; cursor: pointer; padding: 2px 22px;
+  border: 1px solid var(--fg); border-radius: 999px; background: var(--bg); color: var(--fg);
+}
+.pager button:hover { background: var(--fg); color: var(--bg); }
+.pager button[disabled] { opacity: 0.3; cursor: default; background: var(--bg); color: var(--fg); }
+
+footer { border-top: 1px solid var(--fg); padding: 24px; text-align: center; color: var(--muted); letter-spacing: 0.08em; }
+footer span { direction: ltr; display: inline-block; color: var(--fg); }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .top { padding: 40px 20px 28px; }
+  .card-head, .field { padding: 22px 20px; }
+}
+.slot { margin: 0; padding: 48px 20px; border: 1px dashed currentColor; opacity: .6; text-align: center; font-size: 17px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><img src="logo.png" alt="BLANC"></div>
+    <span class="by">by Nada Ayman</span>
+    <h1><span class="en">BLANC CAFE</span></h1>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-inner">
+    <div class="switch" role="group" aria-label="القسم">
+      <button id="btnVideos" type="button" aria-pressed="false" hidden>Videos</button>
+      <button id="btnPosts" type="button" aria-pressed="true">Posts · 10</button>
+      <a class="dl-all" href="https://drive.google.com/drive/folders/1NRE6yvjJflkUql1BghYcoE6ksJ35Jxli?usp=sharing" target="_blank" rel="noopener noreferrer">Download Images</a>
+    </div>
+    <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
+  </div>
+</div>
+
+<main>
+  <section id="view" aria-live="polite"></section>
+</main>
+
+<footer>Designs &amp; captions for <span>BLANC CAFE</span> · <span>by Nada Ayman</span></footer>
+
+<script>
+/* Fields: "design" = the finished design image (empty until added), "caption" = copy. */
+var FIELDS = [
+  ["design", "التصميم", "image"],
+  ["caption", "Caption", "text"]
+];
+
+var DATA = {
+  videos: [],
+  posts: [
+    { id: "p2", short: "Peephole Pizza", title: "Peephole Pizza", tag: "Post 1", fields: FIELDS },
+    { id: "p3", short: "Iced Spanish Latte", title: "Iced Spanish Latte", tag: "Post 2", fields: FIELDS },
+    { id: "p4", short: "Most Loved Pepperoni", title: "The Most Loved · Pepperoni Pizza", tag: "Post 3", fields: FIELDS },
+    { id: "p5", short: "Rock Paper Scissors", title: "Rock Paper Scissors", tag: "Post 4", fields: FIELDS },
+    { id: "p6", short: "One More Slice", title: "One More Slice", tag: "Post 5", fields: FIELDS },
+    { id: "p7", short: "Vibe & Games", title: "Vibe & Games", tag: "Post 6", fields: FIELDS },
+    { id: "p8", short: "Take-away", title: "Take-away Lifestyle", tag: "Post 7", fields: FIELDS },
+    { id: "n1", short: "Can You Resist", title: "Can You Resist? (Pizza Pull)", tag: "Post 8", fields: FIELDS },
+    { id: "n3", short: "Three Moods", title: "Three Moods, One BLANC", tag: "Post 9", fields: FIELDS },
+    { id: "n4", short: "Kinder Hot Chocolate", title: "A Spoonful of Pure Bliss · Kinder Hot Chocolate", tag: "Post 10", fields: FIELDS },
+  ]
+};
+
+var VALUES = {
+  p2: {
+    design: "designs/p2.jpg",
+    caption: "مين على الباب؟ بيتزا BLANC سخنة وجاية لحد عندك 🍕\nشوفها قبل ما تجربها\nاطلبي دلوقتي على 01039449000\nأو من خلال تطبيقات التوصيل المتاحة\nبرج العرب الجديدة الداون تاون"
+  },
+  p3: {
+    design: "designs/p3.jpg",
+    caption: "آيس سبانيش لاتيه من BLANC ☕\nإحساسه غير\nبرج العرب الجديدة الداون تاون"
+  },
+  p4: {
+    design: "designs/p4.jpg",
+    caption: "عشان ما تحتارش كتير 🍕\nبنقولك البيتزا الأكتر طلبًا عندنا في BLANC\nتقدر دلوقتي تطلبها تيك أواي أو تاكلها إندور أو تطلبها دليفري\n📞 01039449000 أو من خلال تطبيقات التوصيل المتاحة\n📍 برج العرب الجديدة الداون تاون"
+  },
+  p5: {
+    design: "designs/p5.jpg",
+    caption: "حجر ورقة مقص\nوالكسبان دايما BLANC 🍕\n📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة\n📍 برج العرب الجديدة الداون تاون"
+  },
+  p6: {
+    design: "designs/p6.jpg",
+    caption: "ONE MORE SLICE 🍕\nبيتزا من BLANC بتخليك تطلب كمان\n📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة\n📍 برج العرب الجديدة الداون تاون\nELEVATE YOUR DAY THE BLANC WAY"
+  },
+  p7: {
+    design: "designs/p7.jpg",
+    caption: "مش لازم تتفقوا على نفس الأكل\nالمهم تتفقوا على المكان\n\nفي BLANC كل واحد يطلب اللي بيحبه ويختار مشروبه المفضل ويستمتع بالـ VIBE بطريقته\n\nPIZZA DRINKS GAMES وقعدة حلوة مع أصحابك\nكل حاجة تخلي الوقت أحلى\n\nللحجز والاستفسار\n01039449000\n\nالعنوان\nبرج العرب الجديدة ال DOWNTOWN"
+  },
+  p8: {
+    design: "designs/p8.jpg",
+    caption: "صباحك الحلو يبدأ من هنا ☀️\nكرواسون بالشوكليت ومعاه قهوتك المفضلة\nخدهم تيك أواي وابدأ يومك مظبوط من BLANC\n📍 برج العرب الجديدة الداون تاون"
+  },
+  n1: {
+    design: "designs/n1.jpg",
+    caption: "مش هتقدر تقاوم زي ما توقعنا 🍕\nسلايس واحدة مش كفاية لما تكون مليانة ببروني وشدة الجبنة اللي مفيش حد يقدر يقاومها\nبيتزا BLANC ممكن تعملك كريفينج لو شفتيها وما طلبتهاش\n📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة\n📍 برج العرب الجديدة الداون تاون"
+  },
+  n3: {
+    design: "designs/n3.jpg",
+    caption: "لو هتشرب واحدة بس من التلاتة هتختار انهي؟ 🤎\nأوريو بالفوم ولا مارشميلو ولا كيندر\nاكتب اختيارك في الكومنتات وتعالى جربها في المكان ☕\nBLANC داون تاون برج العرب الجديدة"
+  },
+  n4: {
+    design: "designs/n4.jpg",
+    caption: "معلقة واحدة بس من الـ Hot Chocolate Kinder والشتا هيبقى أحلى ✨\nكريمة ناعمة وشوكولاتة غنية وقطع كيندر فوقها، هتتدفى من أول كوباية منها 🤎\nالـ Hot Chocolate Kinder من BLANC مش اختيار في الشتا، ده أساسي ☕\n📞 للطلب 01039449000 أو من خلال تطبيقات التوصيل المتاحة\n📍 برج العرب الجديدة الداون تاون"
+  },
+};
+
+
+var chipsEl = document.getElementById("chips");
+var viewEl = document.getElementById("view");
+var btnV = document.getElementById("btnVideos"), btnP = document.getElementById("btnPosts");
+var section = "posts";
+var current = 0;
+
+function el(tag, cls, text) {
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function buildChips() {
+  chipsEl.textContent = "";
+  DATA[section].forEach(function (it, i) {
+    var b = el("button", "chip");
+    b.type = "button";
+    b.id = "chip-" + it.id;
+    b.setAttribute("role", "tab");
+    b.appendChild(el("span", "n", String(i + 1)));
+    b.appendChild(el("span", "", it.short));
+    b.addEventListener("click", function () { select(section, i, true); });
+    chipsEl.appendChild(b);
+  });
+}
+
+function safeUrl(u) { return /^([A-Za-z0-9_\-\/\.]+\.(png|jpe?g|webp|gif)|data:image\/)/i.test(u); }
+
+function field(def, value) {
+  var label = def[1], kind = def[2];
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", label));
+  if (kind === "text") {
+    var c = el("button", "copy", "نسخ");
+    c.type = "button";
+    c.addEventListener("click", function () {
+      try {
+        navigator.clipboard.writeText(value).then(function () { c.textContent = "اتنسخ ✓"; setTimeout(function () { c.textContent = "نسخ"; }, 1500); }, function () { c.textContent = "حدد وانسخ يدوي"; });
+      } catch (e) { c.textContent = "حدد وانسخ يدوي"; }
+    });
+    top.appendChild(c);
+  }
+  if (kind === "image" && safeUrl(value)) {
+    var d = el("a", "copy", "Download");
+    d.href = value; d.setAttribute("download", value.split("/").pop()); d.target = "_blank"; d.style.textDecoration = "none";
+    d.addEventListener("click", function (ev) {
+      if (!(window.claude && window.claude.use)) return;
+      ev.preventDefault();
+      window.claude.use("downloads").then(function (dl) {
+        if (!dl) { window.open(value, "_blank"); return; }
+        return fetch(value).then(function (r) { return r.blob(); }).then(function (blob) {
+          return dl.save({ filename: "BLANC-" + value.split("/").pop(), data: blob });
+        });
+      }).catch(function () { window.open(value, "_blank"); });
+    });
+    top.appendChild(d);
+  }
+  f.appendChild(top);
+  if (kind === "link") {
+    if (/^https?:\/\//i.test(value)) {
+      var a = el("a", "reflink", value);
+      a.href = value; a.target = "_blank"; a.rel = "noopener noreferrer";
+      f.appendChild(a);
+    } else {
+      f.appendChild(el("span", "reflink", value));
+    }
+  } else if (kind === "image") {
+    if (safeUrl(value)) {
+      var frame = el("div", "refframe");
+      var im = el("img", "refimg");
+      im.src = value; im.alt = "Reference";
+      frame.appendChild(im);
+      f.appendChild(frame);
+    } else {
+      f.appendChild(el("p", "text", value));
+    }
+  } else {
+    f.appendChild(el("p", "text", value));
+  }
+  return f;
+}
+
+function slot(def, msg) {
+  var f = el("div", "field");
+  var top = el("div", "field-top");
+  top.appendChild(el("h3", "", def[1]));
+  f.appendChild(top);
+  f.appendChild(el("div", "slot", msg || "التصميم الجديد هيتحط هنا"));
+  return f;
+}
+
+function render() {
+  var list = DATA[section], it = list[current], vals = VALUES[it.id] || {};
+  viewEl.textContent = "";
+  var card = el("article", "card");
+  var head = el("div", "card-head");
+  head.appendChild(el("span", "tag", it.tag));
+  head.appendChild(el("h2", "", it.title));
+  card.appendChild(head);
+  var fs = el("div", "fields");
+  it.fields.forEach(function (def) {
+    var v = vals[def[0]];
+    if (v) fs.appendChild(field(def, v));
+    else if (def[0] === "design") fs.appendChild(slot(def));
+    else if (def[0] === "caption" && vals.design) fs.appendChild(slot(def, "تصميم جديد ومفيش له كابشن عندنا لسه"));
+  });
+  card.appendChild(fs);
+  viewEl.appendChild(card);
+
+  var pager = el("div", "pager");
+  var next = el("button", "", "التالي ←");
+  var prev = el("button", "", "→ السابق");
+  next.type = "button"; prev.type = "button";
+  prev.disabled = current === 0;
+  next.disabled = current === list.length - 1;
+  prev.addEventListener("click", function () { select(section, current - 1, true); });
+  next.addEventListener("click", function () { select(section, current + 1, true); });
+  pager.appendChild(prev);
+  pager.appendChild(next);
+  viewEl.appendChild(pager);
+}
+
+function select(sec, i, scrollUp) {
+  if (sec !== section) { section = sec; buildChips(); }
+  var list = DATA[section];
+  current = Math.max(0, Math.min(list.length - 1, i));
+  btnV.setAttribute("aria-pressed", section === "videos" ? "true" : "false");
+  btnP.setAttribute("aria-pressed", section === "posts" ? "true" : "false");
+  list.forEach(function (it, k) {
+    var b = document.getElementById("chip-" + it.id);
+    b.setAttribute("aria-selected", k === current ? "true" : "false");
+    if (k === current) { try { b.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
+  });
+  render();
+  try { history.replaceState(null, "", "#" + list[current].id); } catch (e) {}
+  if (scrollUp) { try { window.scrollTo({ top: 0 }); } catch (e) {} }
+}
+
+function fromHash() {
+  var h = (location.hash || "").replace("#", "");
+  var secs = ["videos", "posts"];
+  for (var s = 0; s < secs.length; s++) {
+    for (var i = 0; i < DATA[secs[s]].length; i++) if (DATA[secs[s]][i].id === h) return [secs[s], i];
+  }
+  return ["posts", 0];
+}
+
+btnP.addEventListener("click", function () { select("posts", 0, false); });
+window.addEventListener("hashchange", function () { var p = fromHash(); select(p[0], p[1], false); });
+
+buildChips();
+var start = fromHash();
+if (start[0] !== section) { section = start[0]; buildChips(); }
+select(start[0], start[1], false);
+</script>
+</body>
+</html>
