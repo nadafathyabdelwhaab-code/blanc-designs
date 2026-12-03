@@ -105,6 +105,26 @@ footer span { direction: ltr; display: inline-block; color: var(--fg); }
   .top { padding: 40px 20px 28px; }
   .card-head, .field { padding: 22px 20px; }
 }
+.pubdate { align-self: flex-start; direction: ltr; font-size: 13px; letter-spacing: 0.1em; opacity: .75; }
+.chip .dt { font-size: 11px; opacity: .65; letter-spacing: .05em; }
+.cal { direction: ltr; }
+.cal h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; letter-spacing: .2em; font-size: 26px; }
+.cal .sub { margin: 0 0 18px; opacity: .7; font-size: 14px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-dow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; text-align: center; padding: 4px 0; }
+.cal-day { min-height: 74px; border: 1px solid #2a2a2a; border-radius: 4px; padding: 5px; font-size: 11px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+.cal-day.empty { border-color: transparent; }
+.cal-day .d { opacity: .55; }
+.cal-day.post { border-color: var(--fg); cursor: pointer; font: inherit; font-size: 11px; background: var(--bg); color: var(--fg); text-align: left; }
+.cal-day.post:hover { background: #1a1a1a; }
+.cal-day.post .d { opacity: 1; font-weight: 700; }
+.cal-day img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px; display: block; }
+.cal-day .nm { line-height: 1.2; }
+.cal-list { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.cal-list button { font: inherit; font-size: 15px; text-align: left; padding: 10px 14px; border: 1px solid var(--fg); border-radius: 4px; background: var(--bg); color: var(--fg); cursor: pointer; display: flex; gap: 14px; align-items: baseline; }
+.cal-list button:hover { background: #1a1a1a; }
+.cal-list .w { min-width: 92px; opacity: .75; }
+@media (max-width: 480px) { .cal-day { min-height: 56px; padding: 3px; } .cal-day .nm { display: none; } }
 .slot { margin: 0; padding: 48px 20px; border: 1px dashed currentColor; opacity: .6; text-align: center; font-size: 17px; }
 </style>
 </head>
@@ -123,6 +143,7 @@ footer span { direction: ltr; display: inline-block; color: var(--fg); }
     <div class="switch" role="group" aria-label="القسم">
       <button id="btnVideos" type="button" aria-pressed="false" hidden>Videos</button>
       <button id="btnPosts" type="button" aria-pressed="true">Posts · 10</button>
+      <button id="btnCal" type="button" aria-pressed="false">Calendar</button>
       <a class="dl-all" href="https://drive.google.com/drive/folders/1NRE6yvjJflkUql1BghYcoE6ksJ35Jxli?usp=sharing" target="_blank" rel="noopener noreferrer">Download Images</a>
     </div>
     <div id="chips" class="chips" role="tablist" aria-label="Items"></div>
@@ -157,6 +178,12 @@ var DATA = {
     { id: "n4", short: "Kinder Hot Chocolate", title: "A Spoonful of Pure Bliss · Kinder Hot Chocolate", tag: "Post 10", fields: FIELDS },
   ]
 };
+
+/* Publishing schedule: first post on 3 Dec 2026, then every other day. */
+var FIRST = Date.UTC(2026, 11, 3), GAP = 2;
+DATA.posts.forEach(function (p, i) { p.ts = FIRST + i * GAP * 86400000; });
+function fmt(ts, opts) { return new Date(ts).toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, opts)); }
+function dlabel(ts) { return fmt(ts, { weekday: "short", day: "numeric", month: "short" }); }
 
 var VALUES = {
   p2: {
@@ -204,7 +231,7 @@ var VALUES = {
 
 var chipsEl = document.getElementById("chips");
 var viewEl = document.getElementById("view");
-var btnV = document.getElementById("btnVideos"), btnP = document.getElementById("btnPosts");
+var btnV = document.getElementById("btnVideos"), btnP = document.getElementById("btnPosts"), btnC = document.getElementById("btnCal");
 var section = "posts";
 var current = 0;
 
@@ -224,6 +251,7 @@ function buildChips() {
     b.setAttribute("role", "tab");
     b.appendChild(el("span", "n", String(i + 1)));
     b.appendChild(el("span", "", it.short));
+    if (it.ts) b.appendChild(el("span", "dt", dlabel(it.ts)));
     b.addEventListener("click", function () { select(section, i, true); });
     chipsEl.appendChild(b);
   });
@@ -302,6 +330,7 @@ function render() {
   var head = el("div", "card-head");
   head.appendChild(el("span", "tag", it.tag));
   head.appendChild(el("h2", "", it.title));
+  if (it.ts) head.appendChild(el("span", "pubdate", "Publish · " + dlabel(it.ts)));
   card.appendChild(head);
   var fs = el("div", "fields");
   it.fields.forEach(function (def) {
@@ -326,7 +355,53 @@ function render() {
   viewEl.appendChild(pager);
 }
 
+var calMode = false;
+function renderCal() {
+  calMode = true;
+  btnP.setAttribute("aria-pressed", "false");
+  btnC.setAttribute("aria-pressed", "true");
+  DATA.posts.forEach(function (it) { document.getElementById("chip-" + it.id).setAttribute("aria-selected", "false"); });
+  viewEl.textContent = "";
+  var wrap = el("div", "cal");
+  wrap.appendChild(el("h2", "", "DECEMBER 2026"));
+  wrap.appendChild(el("p", "sub", "10 posts · one every other day · starting Thu 3 Dec"));
+  var grid = el("div", "cal-grid");
+  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(function (d) { grid.appendChild(el("div", "cal-dow", d)); });
+  var first = Date.UTC(2026, 11, 1), offset = new Date(first).getUTCDay();
+  for (var k = 0; k < offset; k++) grid.appendChild(el("div", "cal-day empty"));
+  var byDay = {};
+  DATA.posts.forEach(function (p, i) { byDay[new Date(p.ts).getUTCDate()] = i; });
+  for (var d = 1; d <= 31; d++) {
+    if (byDay[d] === undefined) {
+      var c = el("div", "cal-day"); c.appendChild(el("span", "d", String(d))); grid.appendChild(c);
+    } else {
+      (function (i) {
+        var p = DATA.posts[i], v = VALUES[p.id] || {};
+        var b = el("button", "cal-day post"); b.type = "button";
+        b.appendChild(el("span", "d", String(d)));
+        if (v.design) { var im = document.createElement("img"); im.src = v.design; im.alt = ""; b.appendChild(im); }
+        b.appendChild(el("span", "nm", "Post " + (i + 1)));
+        b.addEventListener("click", function () { select("posts", i, true); });
+        grid.appendChild(b);
+      })(byDay[d]);
+    }
+  }
+  wrap.appendChild(grid);
+  var list = el("div", "cal-list");
+  DATA.posts.forEach(function (p, i) {
+    var b = el("button", ""); b.type = "button";
+    b.appendChild(el("span", "w", dlabel(p.ts)));
+    b.appendChild(el("span", "", "Post " + (i + 1) + " · " + p.short));
+    b.addEventListener("click", function () { select("posts", i, true); });
+    list.appendChild(b);
+  });
+  wrap.appendChild(list);
+  viewEl.appendChild(wrap);
+  try { history.replaceState(null, "", "#calendar"); window.scrollTo({ top: 0 }); } catch (e) {}
+}
+
 function select(sec, i, scrollUp) {
+  calMode = false; btnC.setAttribute("aria-pressed", "false");
   if (sec !== section) { section = sec; buildChips(); }
   var list = DATA[section];
   current = Math.max(0, Math.min(list.length - 1, i));
@@ -352,12 +427,13 @@ function fromHash() {
 }
 
 btnP.addEventListener("click", function () { select("posts", 0, false); });
-window.addEventListener("hashchange", function () { var p = fromHash(); select(p[0], p[1], false); });
+btnC.addEventListener("click", renderCal);
+window.addEventListener("hashchange", function () { if (location.hash === "#calendar") { if (!calMode) renderCal(); return; } var p = fromHash(); select(p[0], p[1], false); });
 
 buildChips();
 var start = fromHash();
 if (start[0] !== section) { section = start[0]; buildChips(); }
-select(start[0], start[1], false);
+if (location.hash === "#calendar") renderCal(); else select(start[0], start[1], false);
 </script>
 </body>
 </html>
